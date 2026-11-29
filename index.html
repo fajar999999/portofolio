@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Fajar Ramadhan | Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#060D1A',
+              card: '#0C182E',
+              elevated: '#122342',
+            },
+            navy: {
+              DEFAULT: '#0B1F3A',
+              light: '#173661',
+            },
+            gold: {
+              DEFAULT: '#E5BC42',
+              light: '#F9E8A8',
+              dark: '#BA911E',
+            },
+            accent: {
+              cyan: '#22D3EE',
+              mint: '#34D399',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            gold: '0 16px 36px -12px rgba(229, 188, 66, 0.28)',
+            darkcard: '0 22px 48px -16px rgba(0, 0, 0, 0.65)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #060D1A;
+      color: #E2E8F0;
+    }
+
+    .bg-grid-motif {
+      background-image:
+        linear-gradient(to right, rgba(229, 188, 66, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .bg-dot-motif {
+      background-image: radial-gradient(rgba(229, 188, 66, 0.18) 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes orbDrift {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate(18px, -14px) scale(1.08);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes lineSweep {
+      0% {
+        transform: translateX(-100%);
+      }
+      50%, 100% {
+        transform: translateX(100%);
+      }
+    }
+
+    @keyframes rippleOut {
+      0% {
+        transform: scale(0.82);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.95);
+        opacity: 0;
+      }
+    }
+
+    @keyframes contactPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(229, 188, 66, 0.75);
+        transform: scale(1);
+      }
+      45% {
+        box-shadow: 0 0 0 20px rgba(229, 188, 66, 0);
+        transform: scale(1.015);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(229, 188, 66, 0);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes modalPop {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-orb-drift {
+      animation: orbDrift 8s ease-in-out infinite;
+    }
+
+    .gold-sweep-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      animation: lineSweep 3s ease-in-out infinite;
+    }
+
+    .tilt-wrapper {
+      perspective: 1100px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.25s ease;
+    }
+
+    .spotlight-layer {
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(229, 188, 66, 0.16),
+        transparent 70%
+      );
+    }
+
+    .contact-trigger {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-trigger .ripple-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid rgba(229, 188, 66, 0.95);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .contact-trigger.is-rippling .ripple-ring {
+      animation: rippleOut 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .contact-highlight {
+      animation: contactPulse 1.15s ease-out;
+    }
+
+    .modal-enter {
+      animation: modalPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .filter-btn.is-active,
+    .showcase-tab.is-active {
+      background: linear-gradient(to right, #E5BC42, #F59E0B);
+      color: #060D1A;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow,
+      .animate-orb-drift,
+      .gold-sweep-bar::after,
+      .contact-trigger.is-rippling .ripple-ring,
+      .contact-highlight,
+      .modal-enter {
+        animation: none !important;
+      }
+      .tilt-card {
+        transform: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-200 antialiased selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 z-[60] h-1 bg-gradient-to-r from-accent-cyan via-gold to-amber-400 transition-[width] duration-75" style="width: 0%;"></div>
+
+  <!-- Navigasi -->
+  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2.5 group">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-amber-500 text-obsidian text-sm font-extrabold shadow-gold group-hover:scale-105 transition">
+          MF
+        </span>
+        <span>MFR<span class="text-gold">.</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-gold transition">Tentang Saya</a>
+        <a href="#experience-projects" class="hover:text-gold transition">Rekam Jejak</a>
+        <a href="#showcase" class="hover:text-gold transition">Karya</a>
+        <a href="#skills" class="hover:text-gold transition">Keahlian</a>
+        <button type="button" data-open-contact class="contact-trigger px-4 py-2 rounded-lg bg-gradient-to-r from-gold to-amber-400 text-obsidian hover:brightness-105 transition shadow-gold font-bold">
+          <span class="ripple-ring"></span>
+          Kontak
+        </button>
+      </nav>
+      <button id="menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-gold hover:bg-white/10 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian-card border-b border-white/10 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-1.5 text-slate-200 hover:text-gold">Tentang Saya</a>
+      <a href="#experience-projects" class="block py-1.5 text-slate-200 hover:text-gold">Rekam Jejak</a>
+      <a href="#showcase" class="block py-1.5 text-slate-200 hover:text-gold">Karya</a>
+      <a href="#skills" class="block py-1.5 text-slate-200 hover:text-gold">Keahlian</a>
+      <button type="button" data-open-contact class="contact-trigger w-full text-left py-2 px-3 rounded-lg bg-gradient-to-r from-gold to-amber-400 text-obsidian font-bold">
+        <span class="ripple-ring"></span>
+        Kontak Saya
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-obsidian via-navy to-[#09162B] border-b border-white/10 py-14 sm:py-16 lg:py-20">
+      <div class="pointer-events-none absolute inset-0 bg-grid-motif opacity-80"></div>
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl animate-orb-drift"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-accent-cyan/15 blur-3xl animate-orb-drift"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-2.5 mb-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-elevated/90 text-gold-light text-xs font-semibold tracking-wide border border-gold/35 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-accent-mint animate-ping"></span>
+                D4 Teknik Informatika • Juara 1 Robotik Nasional
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-mint/10 text-accent-mint text-xs font-semibold border border-accent-mint/30">
+                Terbuka: Magang / PKL, Part-Time &amp; Proyek
+              </span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.45rem] font-extrabold text-white tracking-tight leading-[1.12]">
+              Muhammad Fajar <span class="bg-gradient-to-r from-gold-light via-gold to-amber-400 bg-clip-text text-transparent">Ramadhan</span>
+            </h1>
+            <div class="relative w-32 h-1 bg-gradient-to-r from-accent-cyan via-gold to-amber-400 rounded-full mt-4 overflow-hidden gold-sweep-bar"></div>
+            <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              "Memadukan ketelitian teknis, kreativitas visual, etos kerja disiplin, dan teknologi informasi untuk solusi yang andal."
+            </p>
+
+            <!-- Baris Tombol: Lihat CV berjejeran dengan 1 Link GitHub -->
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" data-open-cv class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-obsidian-card text-gold-light border border-gold/45 hover:border-gold hover:-translate-y-0.5 font-semibold text-sm transition">
+                <span>Lihat CV</span>
+                <span>↗</span>
+              </button>
+              <a href="https://github.com/fajar999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-obsidian-elevated text-accent-cyan border border-accent-cyan/40 hover:border-accent-cyan hover:-translate-y-0.5 font-semibold text-sm transition">
+                <span>GitHub</span>
+                <span>↗</span>
+              </a>
+              <button type="button" data-open-contact class="contact-trigger inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold to-amber-400 text-obsidian hover:brightness-105 hover:-translate-y-0.5 font-extrabold text-sm shadow-gold transition">
+                <span class="ripple-ring"></span>
+                <span>Hubungi Saya</span>
+              </button>
+            </div>
+
+            <!-- Statistik Count-Up -->
+            <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10">
+              <div class="bg-obsidian-card/80 border border-white/10 rounded-xl p-3">
+                <p class="text-xl sm:text-2xl font-extrabold text-gold"><span class="count-up" data-target="1">0</span></p>
+                <p class="text-[11px] text-slate-300 mt-0.5">Juara Robotik Nasional</p>
+              </div>
+              <div class="bg-obsidian-card/80 border border-white/10 rounded-xl p-3">
+                <p class="text-xl sm:text-2xl font-extrabold text-accent-cyan"><span class="count-up" data-target="3">0</span>+</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">Pengalaman &amp; PKL</p>
+              </div>
+              <div class="bg-obsidian-card/80 border border-white/10 rounded-xl p-3">
+                <p class="text-xl sm:text-2xl font-extrabold text-white"><span class="count-up" data-target="2">0</span>+</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">Proyek Web &amp; CMS</p>
+              </div>
+              <div class="bg-obsidian-card/80 border border-white/10 rounded-xl p-3">
+                <p class="text-xl sm:text-2xl font-extrabold text-accent-mint"><span class="count-up" data-target="3">0</span></p>
+                <p class="text-[11px] text-slate-300 mt-0.5">Foto, Video &amp; Editing</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Foto Profil 3D Tilt -->
+          <div class="lg:col-span-5 tilt-wrapper">
+            <div id="hero-tilt-card" class="tilt-card animate-float-slow bg-gradient-to-br from-obsidian-card via-navy to-obsidian-elevated text-white rounded-2xl p-6 sm:p-7 shadow-darkcard border border-gold/45 relative overflow-hidden">
+              <div class="pointer-events-none spotlight-layer absolute inset-0"></div>
+              <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gold/15 blur-2xl"></div>
+              <div class="relative">
+                <div class="flex items-center gap-4 pb-4 border-b border-white/10">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl p-1 bg-gradient-to-br from-gold-light via-gold to-amber-500 shadow-gold">
+                    <div class="w-full h-full rounded-xl overflow-hidden bg-obsidian ring-2 ring-obsidian">
+                      <img
+                        src="./profil.png"
+                        alt="Foto Profil Muhammad Fajar Ramadhan"
+                        class="w-full h-full object-cover object-top"
+                        onerror="this.style.display='none'; document.getElementById('hero-avatar-fallback').classList.remove('hidden');"
+                      />
+                      <div id="hero-avatar-fallback" class="hidden w-full h-full flex items-center justify-center bg-obsidian-elevated text-gold text-2xl font-extrabold">
+                        MFR
+                      </div>
+                    </div>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="inline-block px-2.5 py-0.5 rounded bg-gold text-obsidian text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                      #1 Nasional
+                    </span>
+                    <p class="text-base sm:text-lg font-bold mt-1.5 leading-snug text-white">Muhammad Fajar Ramadhan</p>
+                    <p class="text-xs text-slate-300 mt-0.5">Universitas Harkat Negeri Tegal</p>
+                  </div>
+                </div>
+
+                <div class="mt-5 grid grid-cols-2 gap-3.5">
+                  <div class="bg-obsidian/70 rounded-xl p-3.5 border border-gold/30 hover:border-gold transition">
+                    <p class="text-xs text-slate-400">Prestasi</p>
+                    <p class="text-sm font-bold text-gold mt-0.5">Juara 1 Robotik</p>
+                    <p class="text-[11px] text-slate-300 mt-0.5">Tingkat Nasional (2 SMP)</p>
+                  </div>
+                  <div class="bg-obsidian/70 rounded-xl p-3.5 border border-accent-cyan/30 hover:border-accent-cyan transition">
+                    <p class="text-xs text-slate-400">Kreatif &amp; Web</p>
+                    <p class="text-sm font-bold text-accent-cyan mt-0.5">Foto, Video &amp; CMS</p>
+                    <p class="text-[11px] text-slate-300 mt-0.5">Produksi Konten &amp; Web</p>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                  <span>Domisili: Tegal, Jawa Tengah</span>
+                  <span class="inline-flex items-center gap-1.5 text-accent-mint font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-accent-mint"></span>
+                    Siap Kolaborasi
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me & Pendidikan -->
+    <section id="about" class="relative py-20 bg-[#081122] overflow-hidden">
+      <div class="pointer-events-none absolute right-0 top-12 w-72 h-72 bg-dot-motif opacity-60"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-16 h-16 shrink-0 rounded-2xl p-0.5 bg-gradient-to-br from-gold via-accent-cyan to-amber-500 shadow-gold">
+                <div class="w-full h-full rounded-[14px] overflow-hidden bg-obsidian">
+                  <img
+                    src="./profil.png"
+                    alt="Muhammad Fajar Ramadhan"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none'; document.getElementById('about-avatar-fallback').classList.remove('hidden');"
+                  />
+                  <div id="about-avatar-fallback" class="hidden w-full h-full flex items-center justify-center bg-obsidian-elevated text-gold text-sm font-extrabold">
+                    MF
+                  </div>
+                </div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-gold mb-1">Tentang Saya</p>
+                <h2 class="text-3xl font-bold text-white">Profil &amp; Latar Belakang</h2>
+              </div>
+            </div>
+
+            <p class="text-slate-300 leading-relaxed mb-4">
+              Saya adalah mahasiswa aktif program studi <strong class="text-gold-light">D4 Teknik Informatika</strong> di <strong class="text-white">Universitas Harkat Negeri Tegal</strong> yang memiliki rasa ingin tahu tinggi, gemar mengeksplorasi hal-hal baru, serta cepat beradaptasi dengan tantangan teknis maupun kreatif. Ketertarikan pada dunia teknologi telah saya tekuni sejak bangku sekolah dan berbuah prestasi <strong class="text-gold">Juara 1 Robotik Tingkat Nasional</strong> saat kelas 2 SMP.
+            </p>
+            <p class="text-slate-300 leading-relaxed mb-4">
+              Di luar aspek rekayasa dan pengembangan web/CMS (seperti aplikasi pemesanan makanan dan sistem perpustakaan digital), saya juga memiliki kepekaan visual dalam <strong class="text-accent-cyan">pengambilan foto, perekaman video, dan video editing</strong>, serta terampil mengoperasikan Microsoft Office dan perangkat lunak jaringan dasar.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              Pengalaman kerja lapangan sebagai teknisi bengkel sepeda motor dan pramuniaga/checker &amp; stocker—ditambah hobi otomotif dan rutin melakukan <strong class="text-white">turing sepeda motor</strong>—melatih ketahanan mental, manajemen rute dan waktu, ketelitian perawatan perangkat, serta kedisiplinan kerja baik secara mandiri maupun dalam tim.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 bg-obsidian-card border border-white/10 rounded-2xl p-6 sm:p-8 shadow-darkcard hover:border-gold/50 transition">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <h3 class="text-lg font-bold text-white">Pendidikan &amp; Penghargaan</h3>
+              <span class="w-8 h-1 bg-gradient-to-r from-accent-cyan to-gold rounded-full"></span>
+            </div>
+            <div class="space-y-6">
+              <div class="relative pl-5 border-l-2 border-accent-cyan">
+                <span class="text-xs font-semibold text-accent-cyan uppercase tracking-wide">2024 – Sekarang</span>
+                <h4 class="text-base font-bold text-white mt-0.5">D4 Teknik Informatika</h4>
+                <p class="text-sm text-slate-300">Universitas Harkat Negeri Tegal</p>
+              </div>
+              <div class="relative pl-5 border-l-2 border-slate-600">
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Lulus 2024</span>
+                <h4 class="text-base font-bold text-white mt-0.5">Teknik Instalasi Tenaga Listrik</h4>
+                <p class="text-sm text-slate-300">SMK Negeri 1 Warureja</p>
+              </div>
+              <div class="relative pl-5 border-l-2 border-gold bg-gold/10 -ml-2 pl-6 py-2.5 pr-3 rounded-r-xl border border-gold/30">
+                <span class="text-xs font-bold text-gold uppercase tracking-wide">Tingkat Nasional • Kelas 2 SMP</span>
+                <h4 class="text-base font-bold text-gold-light mt-0.5">Juara 1 Kompetisi Robotik</h4>
+                <p class="text-sm text-slate-200">Prestasi Bidang Rekayasa &amp; Teknologi Robotika</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Di Balik Layar: Turing, Eksplorasi & Robotik -->
+        <div class="mt-12 bg-gradient-to-r from-obsidian-card via-navy to-obsidian-elevated border border-gold/30 rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-accent-cyan">Di Balik Layar</span>
+              <h3 class="text-xl font-bold text-white mt-1">Bagaimana Robotik, Eksplorasi &amp; Turing Membentuk Cara Kerja Saya</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-bold border border-gold/35 self-start md:self-auto">
+              Mindset Lapangan &amp; Teknis
+            </span>
+          </div>
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-obsidian/65 border border-white/10 rounded-xl p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold">01 • Robotik Nasional</p>
+              <h4 class="text-base font-bold text-white mt-1">Presisi &amp; Problem Solving Cepat</h4>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Terbiasa menguji logika sistem, merakit komponen, dan mencari akar masalah saat perangkat tidak berjalan sesuai rencana.
+              </p>
+            </div>
+            <div class="bg-obsidian/65 border border-white/10 rounded-xl p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-accent-cyan">02 • Eksplorasi Hal Baru</p>
+              <h4 class="text-base font-bold text-white mt-1">Cepat Beradaptasi &amp; Belajar</h4>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Rasa ingin tahu tinggi mendorong saya cepat memahami alur kerja web/CMS baru maupun teknik pengambilan dan editing konten visual.
+              </p>
+            </div>
+            <div class="bg-obsidian/65 border border-white/10 rounded-xl p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-accent-mint">03 • Turing &amp; Otomotif</p>
+              <h4 class="text-base font-bold text-white mt-1">Ketahanan &amp; Manajemen Rute</h4>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Rutin turing motor dan pengalaman bengkel melatih kesiapan perjalanan jauh, pengecekan kondisi unit, serta ketepatan waktu di lapangan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience, Achievements & Projects (Grid Card + Filter) -->
+    <section id="experience-projects" class="relative py-20 bg-obsidian border-y border-white/10 overflow-hidden">
+      <div class="pointer-events-none absolute left-0 bottom-0 w-72 h-72 bg-dot-motif opacity-55"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-gold mb-2">Rekam Jejak</p>
+            <h2 class="text-3xl font-bold text-white">Pengalaman, Prestasi &amp; Proyek</h2>
+            <p class="mt-2 text-slate-300">Pengalaman kerja lapangan, praktik kerja lapangan, prestasi nasional, serta proyek akademik di bidang teknologi informasi.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Rekam Jejak">
+            <button type="button" data-filter="all" class="filter-btn is-active px-3.5 py-1.5 rounded-lg text-xs border border-white/15 bg-obsidian-card text-slate-200 transition">
+              Semua
+            </button>
+            <button type="button" data-filter="experience" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs border border-white/15 bg-obsidian-card text-slate-200 hover:border-gold transition">
+              Pengalaman &amp; PKL
+            </button>
+            <button type="button" data-filter="achievement" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs border border-white/15 bg-obsidian-card text-slate-200 hover:border-gold transition">
+              Prestasi
+            </button>
+            <button type="button" data-filter="project" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs border border-white/15 bg-obsidian-card text-slate-200 hover:border-gold transition">
+              Proyek
+            </button>
+          </div>
+        </div>
+
+        <div id="record-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Bangkit Jaya Motor -->
+          <article data-category="experience" class="record-card bg-obsidian-card rounded-xl border border-white/10 hover:border-gold hover:-translate-y-1.5 hover:shadow-gold transition duration-300 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 text-xs font-semibold rounded bg-obsidian-elevated text-accent-cyan border border-accent-cyan/30">Pengalaman Kerja</span>
+                <span class="text-xs text-slate-400">Tegal, Indonesia</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Karyawan Bengkel / Helper Mekanik</h3>
+              <p class="text-sm font-semibold text-gold mb-4">Bangkit Jaya Motor</p>
+              <ul class="space-y-2 text-sm text-slate-300 list-disc pl-4">
+                <li>Servis dan perawatan sepeda motor sesuai standar bengkel.</li>
+                <li>Mendiagnosis kerusakan mesin, sistem kelistrikan, dan komponen kendaraan.</li>
+                <li>Penggantian &amp; pemasangan sparepart secara tepat dan aman, serta menjaga kebersihan area kerja.</li>
+                <li>Bekerja sama dengan tim agar pekerjaan selesai tepat waktu.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 2: Rita Pasaraya -->
+          <article data-category="experience" class="record-card bg-obsidian-card rounded-xl border border-white/10 hover:border-gold hover:-translate-y-1.5 hover:shadow-gold transition duration-300 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 text-xs font-semibold rounded bg-obsidian-elevated text-accent-cyan border border-accent-cyan/30">Pengalaman Kerja</span>
+                <span class="text-xs text-slate-400">Tegal, Indonesia</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Pramuniaga (Checker &amp; Stocker)</h3>
+              <p class="text-sm font-semibold text-gold mb-4">Rita Pasaraya</p>
+              <ul class="space-y-2 text-sm text-slate-300 list-disc pl-4">
+                <li>Pelayanan pelanggan yang ramah serta penataan dan pengisian ulang stok barang.</li>
+                <li>Menjaga kebersihan, kerapian display, pengecekan harga, label, dan masa berlaku produk.</li>
+                <li>Membantu proses stock opname, pelaporan stok, dan pencapaian target toko bersama tim.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 3: Zahra Mandiri Teknik -->
+          <article data-category="experience" class="record-card bg-obsidian-card rounded-xl border border-white/10 hover:border-gold hover:-translate-y-1.5 hover:shadow-gold transition duration-300 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 text-xs font-semibold rounded bg-accent-mint/15 text-accent-mint border border-accent-mint/30">PKL</span>
+                <span class="text-xs text-slate-400">Tegal, Indonesia</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Praktik Kerja Lapangan (PKL)</h3>
+              <p class="text-sm font-semibold text-gold mb-4">Zahra Mandiri Teknik</p>
+              <ul class="space-y-2 text-sm text-slate-300 list-disc pl-4">
+                <li>Membantu proses servis dan perawatan sepeda motor sesuai prosedur bengkel.</li>
+                <li>Mengecek kondisi mesin, kelistrikan, dan komponen kendaraan.</li>
+                <li>Membantu penggantian sparepart, penggunaan peralatan bengkel, dan perapian area kerja.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 4: Juara 1 Robotik Nasional -->
+          <article data-category="achievement" class="record-card bg-gradient-to-br from-obsidian-card via-navy to-amber-950/35 rounded-xl border-2 border-gold/80 hover:border-gold hover:-translate-y-1.5 hover:shadow-gold transition duration-300 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 text-xs font-extrabold rounded bg-gold text-obsidian">Prestasi Nasional</span>
+                <span class="text-xs font-medium text-gold-light">Kelas 2 SMP</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Juara 1 Kompetisi Robotik Tingkat Nasional</h3>
+              <p class="text-sm font-semibold text-gold mb-4">Bidang Teknologi &amp; Robotika</p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Meraih peringkat pertama pada ajang kompetisi robotik tingkat nasional saat duduk di bangku kelas 2 SMP, mengasah kemampuan logika pemrograman, perakitan mekanik, serta pemecahan masalah teknis secara cepat dan presisi.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 5: Proyek Web & CMS -->
+          <article data-category="project" class="record-card bg-obsidian-card rounded-xl border border-white/10 hover:border-gold hover:-translate-y-1.5 hover:shadow-gold transition duration-300 p-6 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 text-xs font-bold rounded bg-gradient-to-r from-accent-cyan to-sky-400 text-obsidian">Proyek Akademik</span>
+                <span class="text-xs text-slate-400">Web &amp; CMS</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Aplikasi Pemesanan Makanan &amp; Sistem Perpustakaan Digital</h3>
+              <p class="text-sm font-semibold text-gold mb-4">Universitas Harkat Negeri Tegal</p>
+              <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                Terlibat dalam pengembangan proyek akademik berbasis web dan CMS untuk mendukung alur pemesanan makanan serta pengelolaan koleksi dan peminjaman pada sistem perpustakaan digital.
+              </p>
+              <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-4">
+                <li>Pengembangan aplikasi berbasis web &amp; CMS di lingkungan akademik.</li>
+                <li>Fokus pada kemudahan akses informasi dan operasional layanan pengguna.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase Karya Mini (Semua link dikosongkan / belum dipasang) -->
+    <section id="showcase" class="relative py-20 bg-[#081122] overflow-hidden">
+      <div class="pointer-events-none absolute right-0 bottom-0 w-72 h-72 bg-dot-motif opacity-55"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent-cyan mb-2">Showcase Karya</p>
+            <h2 class="text-3xl font-bold text-white">Cuplikan Proyek, Visual &amp; Eksplorasi</h2>
+            <p class="mt-2 text-slate-300">Klik kartu mana pun untuk melihat ringkasan detailnya. Tautan eksternal pada bagian ini sengaja dikosongkan terlebih dahulu.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Tab Showcase Karya">
+            <button type="button" data-showcase-tab="all" class="showcase-tab is-active px-3.5 py-1.5 rounded-lg text-xs border border-white/15 bg-obsidian-card text-slate-200 transition">
+              Semua Karya
+            </button>
+            <button type="button" data-showcase-tab="web" class="showcase-tab px-3.5 py-1.5 rounded-lg text-xs border border-white/15 bg-obsidian-card text-slate-200 hover:border-gold transition">
+              Web &amp; CMS
+            </button>
+            <button type="button" data-showcase-tab="visual" class="showcase-tab px-3.5 py-1.5 rounded-lg text-xs border border-white/15 bg-obsidian-card text-slate-200 hover:border-gold transition">
+              Foto, Video &amp; Editing
+            </button>
+            <button type="button" data-showcase-tab="field" class="showcase-tab px-3.5 py-1.5 rounded-lg text-xs border border-white/15 bg-obsidian-card text-slate-200 hover:border-gold transition">
+              Turing &amp; Teknis
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <button
+            type="button"
+            data-showcase-item="web"
+            data-title="Aplikasi Pemesanan Makanan Berbasis Web & CMS"
+            data-tag="Web & CMS • Proyek Akademik"
+            data-desc="Pengembangan alur katalog menu, pemesanan, dan pengelolaan konten berbasis web/CMS untuk memudahkan pemesanan dan manajemen layanan."
+            data-note="Tautan proyek belum dilampirkan pada tampilan ini."
+            class="showcase-card text-left bg-obsidian-card rounded-2xl border border-white/10 hover:border-accent-cyan hover:-translate-y-1.5 transition p-6 flex flex-col justify-between"
+          >
+            <div>
+              <div class="h-32 rounded-xl bg-gradient-to-br from-navy via-obsidian-elevated to-sky-950 border border-accent-cyan/25 p-4 flex flex-col justify-between mb-4">
+                <span class="self-start px-2.5 py-0.5 rounded bg-accent-cyan/20 text-accent-cyan text-[11px] font-bold">Web &amp; CMS</span>
+                <p class="text-sm font-bold text-white">Sistem Pemesanan Makanan</p>
+              </div>
+              <h3 class="text-base font-bold text-white">Aplikasi Pemesanan Makanan</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Alur pemesanan dan pengelolaan data menu berbasis web serta CMS.</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-accent-cyan">Lihat Detail →</span>
+          </button>
+
+          <button
+            type="button"
+            data-showcase-item="web"
+            data-title="Sistem Perpustakaan Digital Berbasis Web & CMS"
+            data-tag="Web & CMS • Proyek Akademik"
+            data-desc="Struktur pengelolaan koleksi, pencarian informasi, serta pencatatan peminjaman/pengembalian pada sistem perpustakaan digital."
+            data-note="Tautan proyek belum dilampirkan pada tampilan ini."
+            class="showcase-card text-left bg-obsidian-card rounded-2xl border border-white/10 hover:border-accent-cyan hover:-translate-y-1.5 transition p-6 flex flex-col justify-between"
+          >
+            <div>
+              <div class="h-32 rounded-xl bg-gradient-to-br from-navy via-obsidian-elevated to-indigo-950 border border-accent-cyan/25 p-4 flex flex-col justify-between mb-4">
+                <span class="self-start px-2.5 py-0.5 rounded bg-accent-cyan/20 text-accent-cyan text-[11px] font-bold">Web &amp; CMS</span>
+                <p class="text-sm font-bold text-white">Perpustakaan Digital</p>
+              </div>
+              <h3 class="text-base font-bold text-white">Sistem Perpustakaan Digital</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Pengelolaan koleksi digital dan alur informasi layanan pustaka.</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-accent-cyan">Lihat Detail →</span>
+          </button>
+
+          <button
+            type="button"
+            data-showcase-item="visual"
+            data-title="Fotografi, Videografi & Video Editing"
+            data-tag="Kreatif Visual • Dokumentasi"
+            data-desc="Pengambilan foto dan video dengan komposisi serta pencahayaan yang terarah, dilanjutkan penyuntingan (cutting, transisi, pacing, dan penyesuaian warna) untuk kebutuhan konten maupun dokumentasi."
+            data-note="Arsip dokumentasi visual belum dilampirkan pada tampilan ini."
+            class="showcase-card text-left bg-obsidian-card rounded-2xl border border-white/10 hover:border-gold hover:-translate-y-1.5 transition p-6 flex flex-col justify-between"
+          >
+            <div>
+              <div class="h-32 rounded-xl bg-gradient-to-br from-obsidian-elevated via-navy to-amber-950/60 border border-gold/30 p-4 flex flex-col justify-between mb-4">
+                <span class="self-start px-2.5 py-0.5 rounded bg-gold text-obsidian text-[11px] font-extrabold">Foto, Video &amp; Editing</span>
+                <p class="text-sm font-bold text-gold-light">Produksi &amp; Editing Visual</p>
+              </div>
+              <h3 class="text-base font-bold text-white">Pengambilan Foto, Video &amp; Editing</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Perekaman momen, komposisi visual, dan penyuntingan video yang rapi.</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-gold">Lihat Detail →</span>
+          </button>
+
+          <button
+            type="button"
+            data-showcase-item="field"
+            data-title="Turing Sepeda Motor & Dokumentasi Perjalanan"
+            data-tag="Eksplorasi & Turing • Otomotif"
+            data-desc="Eksplorasi rute perjalanan sepeda motor dengan persiapan kondisi kendaraan, perencanaan jalur, serta dokumentasi visual selama turing."
+            data-note="Catatan perjalanan turing belum dilampirkan pada tampilan ini."
+            class="showcase-card text-left bg-obsidian-card rounded-2xl border border-white/10 hover:border-accent-mint hover:-translate-y-1.5 transition p-6 flex flex-col justify-between"
+          >
+            <div>
+              <div class="h-32 rounded-xl bg-gradient-to-br from-navy via-obsidian-elevated to-emerald-950/60 border border-accent-mint/30 p-4 flex flex-col justify-between mb-4">
+                <span class="self-start px-2.5 py-0.5 rounded bg-accent-mint/20 text-accent-mint text-[11px] font-bold">Turing &amp; Eksplorasi</span>
+                <p class="text-sm font-bold text-white">Rute &amp; Perjalanan Motor</p>
+              </div>
+              <h3 class="text-base font-bold text-white">Turing &amp; Eksplorasi Rute</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Perencanaan perjalanan jauh, perawatan kendaraan, dan eksplorasi jalur baru.</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-accent-mint">Lihat Detail →</span>
+          </button>
+
+          <button
+            type="button"
+            data-showcase-item="field"
+            data-title="Juara 1 Robotik Tingkat Nasional (Kelas 2 SMP)"
+            data-tag="Prestasi • Robotika & Rekayasa"
+            data-desc="Pencapaian peringkat pertama tingkat nasional pada kompetisi robotik saat kelas 2 SMP, melatih logika kontrol, ketelitian mekanik, dan penyelesaian masalah di bawah tekanan waktu."
+            data-note="Dokumentasi penghargaan belum dilampirkan pada tampilan ini."
+            class="showcase-card text-left bg-obsidian-card rounded-2xl border border-white/10 hover:border-gold hover:-translate-y-1.5 transition p-6 flex flex-col justify-between md:col-span-2 lg:col-span-2"
+          >
+            <div>
+              <div class="h-32 rounded-xl bg-gradient-to-r from-obsidian-elevated via-navy to-amber-950/60 border border-gold/40 p-4 flex flex-col justify-between mb-4">
+                <span class="self-start px-2.5 py-0.5 rounded bg-gold text-obsidian text-[11px] font-extrabold">Juara 1 Nasional</span>
+                <p class="text-sm font-bold text-white">Kompetisi Robotik • Kelas 2 SMP</p>
+              </div>
+              <h3 class="text-base font-bold text-white">Pencapaian Robotik Nasional</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Fondasi awal ketertarikan pada teknologi, logika pemrograman, dan perakitan teknis.</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-gold">Lihat Detail →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Skills (Badge) -->
+    <section id="skills" class="py-20 bg-obsidian border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold mb-2">Kompetensi</p>
+          <h2 class="text-3xl font-bold text-white">Keahlian Saya</h2>
+          <p class="mt-2 text-slate-300">Keahlian teknis, produksi visual kreatif, dan kompetensi kerja yang mendukung produktivitas di berbagai lingkungan.</p>
+        </div>
+
+        <div class="space-y-8">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-accent-cyan mb-3">Keahlian Teknis &amp; Kreatif Visual</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-obsidian-card text-white border border-accent-cyan/40 hover:border-accent-cyan hover:-translate-y-0.5 transition">Pengembangan Web &amp; CMS</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-gold/20 to-amber-500/15 text-gold-light border border-gold/50 hover:border-gold hover:-translate-y-0.5 transition">Fotografi, Videografi &amp; Video Editing</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-obsidian-card text-white border border-white/15 hover:border-gold hover:-translate-y-0.5 transition">Dasar Robotika &amp; Logika Sistem</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-obsidian-card text-white border border-white/15 hover:border-gold hover:-translate-y-0.5 transition">Microsoft Office</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-obsidian-card text-white border border-white/15 hover:border-gold hover:-translate-y-0.5 transition">Software Jaringan Dasar</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-obsidian-elevated text-slate-200 border border-white/10 hover:border-gold hover:-translate-y-0.5 transition">Diagnostik, Servis &amp; Turing Motor</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-obsidian-elevated text-slate-200 border border-white/10 hover:border-gold hover:-translate-y-0.5 transition">Instalasi Listrik Dasar</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gold mb-3">Etos Kerja &amp; Soft Skills</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-gold/15 text-gold-light border border-gold/40 hover:bg-gold/25 hover:-translate-y-0.5 transition">Eksplorasi Hal Baru &amp; Rasa Ingin Tahu Tinggi</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-gold/15 text-gold-light border border-gold/40 hover:bg-gold/25 hover:-translate-y-0.5 transition">Komunikasi Efektif &amp; Pelayanan Pelanggan</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-gold/15 text-gold-light border border-gold/40 hover:bg-gold/25 hover:-translate-y-0.5 transition">Mengikuti Instruksi Kerja &amp; SOP</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-gold/15 text-gold-light border border-gold/40 hover:bg-gold/25 hover:-translate-y-0.5 transition">Manajemen Waktu, Disiplin &amp; Tanggung Jawab</span>
+              <span class="px-4 py-2 rounded-full text-sm font-medium bg-gold/15 text-gold-light border border-gold/40 hover:bg-gold/25 hover:-translate-y-0.5 transition">Cepat Beradaptasi &amp; Kerja Individu / Tim</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-[#081122] border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div id="contact-card" class="bg-gradient-to-br from-obsidian-card via-navy to-obsidian-elevated rounded-2xl p-8 sm:p-12 text-white shadow-darkcard border border-gold/40 relative overflow-hidden">
+          <div class="pointer-events-none absolute inset-0 bg-grid-motif opacity-60"></div>
+          <div class="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-accent-cyan/15 blur-2xl"></div>
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold mb-2">Kontak</p>
+              <h2 class="text-3xl font-bold tracking-tight">Mari Terhubung</h2>
+              <p class="mt-3 text-slate-300 max-w-xl leading-relaxed">
+                Terbuka untuk peluang kerja paruh waktu, magang/PKL, proyek web, produksi foto/video &amp; editing, maupun kolaborasi tim. Klik item kontak untuk menyalin atau langsung menghubungi saya.
+              </p>
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button type="button" data-open-contact class="contact-trigger px-4 py-2 rounded-lg bg-gradient-to-r from-gold to-amber-400 text-obsidian text-xs font-extrabold uppercase tracking-wider hover:brightness-105 transition shadow-gold">
+                  <span class="ripple-ring"></span>
+                  Buka Kartu Kontak Cepat
+                </button>
+                <button type="button" data-open-cv class="px-4 py-2 rounded-lg bg-obsidian/70 hover:bg-obsidian border border-white/15 text-xs font-semibold text-slate-200 transition">
+                  Lihat CV ↗
+                </button>
+                <span id="copy-toast" class="text-xs font-semibold text-gold h-4 transition"></span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-3.5">
+              <div class="bg-obsidian/70 border border-white/10 rounded-xl p-4">
+                <span class="block text-xs uppercase tracking-wider text-gold">Domisili</span>
+                <span class="text-sm font-medium text-white">Tegal, Jawa Tengah</span>
+              </div>
+              <div class="bg-obsidian/70 border border-white/10 hover:border-gold rounded-xl p-4 transition flex items-center justify-between gap-3">
+                <a href="tel:0882007904834" class="min-w-0 flex-1">
+                  <span class="block text-xs uppercase tracking-wider text-gold">Telepon / WhatsApp</span>
+                  <span class="text-sm font-medium text-white">0882007904834</span>
+                </a>
+                <button type="button" data-copy="0882007904834" class="copy-btn px-2.5 py-1 rounded bg-white/10 hover:bg-gold hover:text-obsidian text-xs font-semibold transition">
+                  Salin
+                </button>
+              </div>
+              <div class="bg-obsidian/70 border border-white/10 hover:border-gold rounded-xl p-4 transition flex items-center justify-between gap-3">
+                <a href="mailto:fajartegal355@gmail.com" class="min-w-0 flex-1">
+                  <span class="block text-xs uppercase tracking-wider text-gold">Email</span>
+                  <span class="text-sm font-medium text-white break-all">fajartegal355@gmail.com</span>
+                </a>
+                <button type="button" data-copy="fajartegal355@gmail.com" class="copy-btn px-2.5 py-1 rounded bg-white/10 hover:bg-gold hover:text-obsidian text-xs font-semibold transition">
+                  Salin
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Isi CV Lengkap -->
+  <div id="cv-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="cv-modal-box" class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-gradient-to-br from-obsidian-card via-navy to-obsidian text-white border border-gold/55 shadow-darkcard p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Curriculum Vitae</span>
+          <h3 class="text-2xl font-extrabold text-white mt-0.5">MUHAMMAD FAJAR RAMADHAN</h3>
+          <p class="text-xs text-accent-cyan font-semibold mt-0.5">Mahasiswa Teknik Informatika</p>
+          <p class="text-xs text-slate-300 mt-1">Tegal, Jawa Tengah | 0882007904834 | fajartegal355@gmail.com</p>
+        </div>
+        <button id="close-cv-modal" type="button" aria-label="Tutup CV" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5 text-sm text-slate-300">
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold mb-1.5">Ringkasan</h4>
+          <p class="leading-relaxed">
+            Mahasiswa aktif Teknik Informatika di Universitas Harkat Negeri Tegal. Memiliki pengalaman kerja sebagai teknisi bengkel sepeda motor serta checker &amp; stocker, terbiasa menangani pekerjaan teknis, pengecekan barang, dan pelayanan pelanggan. Pernah menjalani Praktik Kerja Lapangan (PKL) di bidang teknik, serta terlibat dalam proyek akademik berbasis web dan CMS seperti aplikasi pemesanan makanan dan sistem perpustakaan digital. Terampil menggunakan Microsoft Office, software jaringan dasar, serta memiliki etis kerja yang baik, disiplin, cepat beradaptasi, dan mampu bekerja secara individu maupun tim.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold mb-2">Pengalaman</h4>
+          <div class="space-y-3.5">
+            <div class="bg-obsidian/65 border border-white/10 rounded-xl p-3.5">
+              <p class="font-bold text-white">Bangkit Jaya Motor - Tegal, Indonesia <span class="text-xs font-normal text-accent-cyan">• Karyawan Bengkel / Helper Mekanik</span></p>
+              <ul class="mt-1.5 space-y-1 list-disc pl-4 text-xs text-slate-300">
+                <li>Melakukan servis dan perawatan sepeda motor sesuai standar bengkel.</li>
+                <li>Mendiagnosis kerusakan mesin, sistem kelistrikan, dan komponen kendaraan.</li>
+                <li>Melakukan penggantian dan pemasangan sparepart dengan tepat dan aman. Menggunakan peralatan bengkel secara benar serta menjaga kebersihan area kerja.</li>
+                <li>Bekerja sama dengan tim untuk memastikan pekerjaan selesai tepat waktu.</li>
+              </ul>
+            </div>
+
+            <div class="bg-obsidian/65 border border-white/10 rounded-xl p-3.5">
+              <p class="font-bold text-white">Rita Pasaraya - Tegal, Indonesia <span class="text-xs font-normal text-accent-cyan">• Pramuniaga</span></p>
+              <ul class="mt-1.5 space-y-1 list-disc pl-4 text-xs text-slate-300">
+                <li>Memberikan pelayanan yang ramah dan membantu pelanggan menemukan produk yang dibutuhkan.</li>
+                <li>Menata dan mengisi ulang stok barang di area penjualan agar selalu rapi dan tersedia.</li>
+                <li>Memastikan kebersihan serta kerapian display produk.</li>
+                <li>Melakukan pengecekan harga, label, dan masa berlaku produk.</li>
+                <li>Membantu proses stock opname dan pelaporan stok.</li>
+                <li>Bekerja sama dengan tim untuk memberikan pelayanan terbaik dan mencapai target toko.</li>
+              </ul>
+            </div>
+
+            <div class="bg-obsidian/65 border border-white/10 rounded-xl p-3.5">
+              <p class="font-bold text-white">Zahra Mandiri Teknik - Tegal, Indonesia <span class="text-xs font-normal text-accent-cyan">• Praktik Kerja Lapangan (PKL)</span></p>
+              <ul class="mt-1.5 space-y-1 list-disc pl-4 text-xs text-slate-300">
+                <li>Membantu proses servis dan perawatan sepeda motor sesuai prosedur bengkel.</li>
+                <li>Melakukan pengecekan kondisi mesin, kelistrikan, dan komponen kendaraan.</li>
+                <li>Membantu teknisi dalam penggantian sparepart dan peralatan bengkel.</li>
+                <li>Menjaga kebersihan area kerja serta merapikan alat setelah digunakan.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-obsidian/65 border border-white/10 rounded-xl p-3.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold mb-2">Pendidikan</h4>
+            <div class="space-y-2 text-xs">
+              <div>
+                <p class="font-bold text-white">Universitas Harkat Negeri Tegal</p>
+                <p class="text-slate-300">D4 Teknik Informatika (2024 - Sekarang)</p>
+              </div>
+              <div>
+                <p class="font-bold text-white">SMK Negeri 1 Warureja</p>
+                <p class="text-slate-300">Teknik Instalasi Tenaga Listrik (Lulus 2024)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-obsidian/65 border border-white/10 rounded-xl p-3.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold mb-2">Kemampuan</h4>
+            <ul class="space-y-1.5 list-disc pl-4 text-xs text-slate-300">
+              <li>Komunikasi efektif &amp; pelayanan pelanggan</li>
+              <li>Mampu mengikuti instruksi kerja dan SOP perusahaan</li>
+              <li>Manajemen waktu, disiplin, dan tanggung jawab kerja</li>
+              <li>Cepat beradaptasi, antusias belajar, dan mampu bekerja individu maupun tim</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <a href="./MUHAMMAD FAJAR RAMADHAN CV _2.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-obsidian/80 hover:bg-obsidian border border-accent-cyan/40 text-xs font-bold text-accent-cyan transition">
+          Buka / Unduh File PDF ↗
+        </a>
+        <button id="done-cv-modal" type="button" class="px-4 py-2 rounded-lg bg-gradient-to-r from-gold to-amber-400 text-obsidian text-xs font-extrabold hover:brightness-105 transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Karya -->
+  <div id="showcase-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="showcase-modal-box" class="w-full max-w-lg rounded-2xl bg-gradient-to-br from-obsidian-card via-navy to-obsidian text-white border border-accent-cyan/45 shadow-darkcard p-6 sm:p-7 relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-grid-motif opacity-55"></div>
+      <div class="relative">
+        <div class="flex items-start justify-between gap-4 pb-3 border-b border-white/10">
+          <div>
+            <span id="showcase-modal-tag" class="text-[11px] font-bold uppercase tracking-widest text-gold"></span>
+            <h3 id="showcase-modal-title" class="text-xl font-extrabold text-white mt-1"></h3>
+          </div>
+          <button id="close-showcase-modal" type="button" aria-label="Tutup" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <p id="showcase-modal-desc" class="mt-4 text-sm text-slate-200 leading-relaxed"></p>
+        <p id="showcase-modal-note" class="mt-3 text-xs text-slate-300 bg-obsidian/70 border border-white/10 rounded-xl p-3"></p>
+        <div class="mt-5 flex justify-end">
+          <button id="done-showcase-modal" type="button" class="px-4 py-2 rounded-lg bg-gradient-to-r from-gold to-amber-400 text-obsidian text-xs font-extrabold hover:brightness-105 transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Animasi Kontak Cepat -->
+  <div id="contact-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="contact-modal-box" class="w-full max-w-md rounded-2xl bg-gradient-to-br from-obsidian-card via-navy to-obsidian text-white border border-gold/55 shadow-darkcard p-6 sm:p-7 relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-grid-motif opacity-60"></div>
+      <div class="relative">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-gold shrink-0 bg-obsidian">
+              <img
+                src="./profil.png"
+                alt="Muhammad Fajar Ramadhan"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; document.getElementById('modal-avatar-fallback').classList.remove('hidden');"
+              />
+              <div id="modal-avatar-fallback" class="hidden w-full h-full flex items-center justify-center text-gold text-xs font-extrabold">
+                MFR
+              </div>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Kontak Langsung</span>
+              <h3 class="text-lg font-extrabold leading-tight">Muhammad Fajar Ramadhan</h3>
+            </div>
+          </div>
+          <button id="close-contact-modal" type="button" aria-label="Tutup" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="mt-4 text-xs text-slate-300 leading-relaxed">
+          Pilih jalur komunikasi di bawah ini atau gulir ke bagian kontak lengkap di halaman.
+        </p>
+
+        <div class="mt-4 space-y-2.5">
+          <a href="https://wa.me/62882007904834" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-accent-mint/15 hover:bg-accent-mint/25 border border-accent-mint/40 transition">
+            <div>
+              <span class="block text-xs font-bold text-accent-mint">WhatsApp</span>
+              <span class="text-sm font-semibold text-white">0882007904834</span>
+            </div>
+            <span class="text-xs font-bold text-accent-mint">Chat →</span>
+          </a>
+
+          <a href="tel:0882007904834" class="flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian/75 hover:border-gold border border-white/10 transition">
+            <div>
+              <span class="block text-xs font-bold text-gold">Telepon</span>
+              <span class="text-sm font-semibold text-white">0882007904834</span>
+            </div>
+            <span class="text-xs font-bold text-gold">Panggil →</span>
+          </a>
+
+          <a href="mailto:fajartegal355@gmail.com" class="flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian/75 hover:border-gold border border-white/10 transition">
+            <div class="min-w-0 pr-2">
+              <span class="block text-xs font-bold text-gold">Email</span>
+              <span class="text-sm font-semibold text-white break-all">fajartegal355@gmail.com</span>
+            </div>
+            <span class="text-xs font-bold text-gold shrink-0">Kirim →</span>
+          </a>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+          <span id="modal-copy-status" class="text-xs font-semibold text-gold"></span>
+          <a id="modal-scroll-contact" href="#contact" class="px-4 py-2 rounded-lg bg-gradient-to-r from-gold to-amber-400 text-obsidian text-xs font-extrabold hover:brightness-105 transition">
+            Lihat Bagian Kontak
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#040913] border-t border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <p>&copy; <span id="year"></span> Muhammad Fajar Ramadhan. Seluruh hak cipta dilindungi.</p>
+      <p class="text-xs">Tegal, Jawa Tengah</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll Progress Bar
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    });
+
+    // Reveal + Count-Up
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counters = document.querySelectorAll('.count-up');
+    let counted = false;
+
+    function runCounters() {
+      if (counted) return;
+      counted = true;
+      counters.forEach((el) => {
+        const target = Number(el.getAttribute('data-target') || 0);
+        if (reducedMotion) {
+          el.textContent = String(target);
+          return;
+        }
+        const duration = 900;
+        const startTime = performance.now();
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = String(Math.round(eased * target));
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            if (entry.target.closest('#hero')) runCounters();
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    setTimeout(runCounters, 350);
+
+    // 3D Tilt & Spotlight pada Kartu Profil
+    const tiltCard = document.getElementById('hero-tilt-card');
+    if (tiltCard && !reducedMotion) {
+      tiltCard.addEventListener('mousemove', (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        tiltCard.style.setProperty('--mx', `${x}px`);
+        tiltCard.style.setProperty('--my', `${y}px`);
+        tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      });
+
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = '';
+      });
+    }
+
+    // Filter Rekam Jejak
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const recordCards = document.querySelectorAll('.record-card');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        recordCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const show = filter === 'all' || category === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // Modal Isi CV
+    const cvModal = document.getElementById('cv-modal');
+    const cvModalBox = document.getElementById('cv-modal-box');
+
+    function openCvModal() {
+      if (!cvModal || !cvModalBox) return;
+      cvModal.classList.remove('hidden');
+      cvModal.classList.add('flex');
+      cvModalBox.classList.remove('modal-enter');
+      void cvModalBox.offsetWidth;
+      cvModalBox.classList.add('modal-enter');
+    }
+
+    function hideCvModal() {
+      if (!cvModal) return;
+      cvModal.classList.add('hidden');
+      cvModal.classList.remove('flex');
+    }
+
+    document.querySelectorAll('[data-open-cv]').forEach((btn) => {
+      btn.addEventListener('click', openCvModal);
+    });
+    document.getElementById('close-cv-modal')?.addEventListener('click', hideCvModal);
+    document.getElementById('done-cv-modal')?.addEventListener('click', hideCvModal);
+    cvModal?.addEventListener('click', (e) => {
+      if (e.target === cvModal) hideCvModal();
+    });
+
+    // Tab & Modal Showcase Karya
+    const showcaseTabs = document.querySelectorAll('.showcase-tab');
+    const showcaseCards = document.querySelectorAll('.showcase-card');
+    showcaseTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.getAttribute('data-showcase-tab');
+        showcaseTabs.forEach((t) => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+
+        showcaseCards.forEach((card) => {
+          const itemCat = card.getAttribute('data-showcase-item');
+          card.classList.toggle('hidden', selected !== 'all' && itemCat !== selected);
+        });
+      });
+    });
+
+    const showcaseModal = document.getElementById('showcase-modal');
+    const showcaseModalBox = document.getElementById('showcase-modal-box');
+    const showcaseModalTag = document.getElementById('showcase-modal-tag');
+    const showcaseModalTitle = document.getElementById('showcase-modal-title');
+    const showcaseModalDesc = document.getElementById('showcase-modal-desc');
+    const showcaseModalNote = document.getElementById('showcase-modal-note');
+
+    function hideShowcaseModal() {
+      if (!showcaseModal) return;
+      showcaseModal.classList.add('hidden');
+      showcaseModal.classList.remove('flex');
+    }
+
+    showcaseCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!showcaseModal || !showcaseModalBox) return;
+        showcaseModalTag.textContent = card.getAttribute('data-tag') || '';
+        showcaseModalTitle.textContent = card.getAttribute('data-title') || '';
+        showcaseModalDesc.textContent = card.getAttribute('data-desc') || '';
+        showcaseModalNote.textContent = card.getAttribute('data-note') || '';
+        showcaseModal.classList.remove('hidden');
+        showcaseModal.classList.add('flex');
+        showcaseModalBox.classList.remove('modal-enter');
+        void showcaseModalBox.offsetWidth;
+        showcaseModalBox.classList.add('modal-enter');
+      });
+    });
+
+    document.getElementById('close-showcase-modal')?.addEventListener('click', hideShowcaseModal);
+    document.getElementById('done-showcase-modal')?.addEventListener('click', hideShowcaseModal);
+    showcaseModal?.addEventListener('click', (e) => {
+      if (e.target === showcaseModal) hideShowcaseModal();
+    });
+
+    // Salin Kontak
+    const toast = document.getElementById('copy-toast');
+    const modalCopyStatus = document.getElementById('modal-copy-status');
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          toast.textContent = `Tersalin: ${text}`;
+          if (modalCopyStatus) modalCopyStatus.textContent = `Tersalin: ${text}`;
+          setTimeout(() => {
+            toast.textContent = '';
+            if (modalCopyStatus) modalCopyStatus.textContent = '';
+          }, 2500);
+        } catch {
+          toast.textContent = 'Gagal menyalin otomatis.';
+        }
+      });
+    });
+
+    // Animasi Tombol & Modal Kontak
+    const contactModal = document.getElementById('contact-modal');
+    const contactModalBox = document.getElementById('contact-modal-box');
+    const closeContactModal = document.getElementById('close-contact-modal');
+    const contactCard = document.getElementById('contact-card');
+    const modalScrollContact = document.getElementById('modal-scroll-contact');
+
+    function triggerContactAnimation(triggerEl) {
+      if (triggerEl) {
+        triggerEl.classList.remove('is-rippling');
+        void triggerEl.offsetWidth;
+        triggerEl.classList.add('is-rippling');
+        setTimeout(() => triggerEl.classList.remove('is-rippling'), 740);
+      }
+
+      if (contactCard) {
+        contactCard.classList.remove('contact-highlight');
+        void contactCard.offsetWidth;
+        contactCard.classList.add('contact-highlight');
+        setTimeout(() => contactCard.classList.remove('contact-highlight'), 1200);
+      }
+
+      if (contactModal && contactModalBox) {
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+        contactModalBox.classList.remove('modal-enter');
+        void contactModalBox.offsetWidth;
+        contactModalBox.classList.add('modal-enter');
+      }
+    }
+
+    function hideContactModal() {
+      if (!contactModal) return;
+      contactModal.classList.add('hidden');
+      contactModal.classList.remove('flex');
+    }
+
+    document.querySelectorAll('[data-open-contact]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        triggerContactAnimation(btn);
+      });
+    });
+
+    closeContactModal?.addEventListener('click', hideContactModal);
+
+    contactModal?.addEventListener('click', (e) => {
+      if (e.target === contactModal) hideContactModal();
+    });
+
+    modalScrollContact?.addEventListener('click', () => {
+      hideContactModal();
+      contactCard?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideContactModal();
+        hideShowcaseModal();
+        hideCvModal();
+      }
+    });
+  </script>
+</body>
+</html>
